@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Faq } from '@/components/sections/Faq';
+import { ProductList } from '@/components/sections/ProductList';
 import { audiences, contactEmail } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -50,6 +51,19 @@ export default function About() {
         <p className="mt-4 max-w-2xl text-base leading-7">
           Axiom is the parent. It holds the standard. Day-to-day product work stays with the venture once the structure is in place.
         </p>
+
+        <div className="mt-14 border-t border-[#d5deeb] pt-10">
+          <p className="text-sm font-medium text-muted-foreground">Products</p>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight">Products from Axiom Group</h2>
+          <div className="mt-6">
+            <ProductList mode="index" />
+          </div>
+          <p className="mt-6">
+            <Link href="/products" className="text-sm font-medium text-[#12315c]">
+              See the products
+            </Link>
+          </p>
+        </div>
 
         <div className="mt-14 grid gap-x-12 gap-y-8 border-t border-[#d5deeb] pt-10 md:grid-cols-2">
           {responsibilities.map((item) => (

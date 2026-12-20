@@ -1,5 +1,85 @@
 export const contactEmail = 'contact@axiomgroup.services';
 
+export const products = [
+  {
+    id: 'field-ledger',
+    index: '01',
+    name: 'Field Ledger',
+    href: 'https://fieldledger.online/',
+    label: 'fieldledger.online',
+    surface: 'Web · United States',
+    summary:
+      'US calculators for independent work: take-home pay, driver net, marketplace fees, and SaaS math.',
+    details: [
+      { label: 'Scope', value: '13 tools across tax, driving, marketplaces, and SaaS' },
+      { label: 'Use', value: 'Enter the numbers on the page. The result updates in the browser and is not saved.' },
+      { label: 'Year', value: '2026 federal figures, written as estimates rather than filing advice' },
+    ],
+    cta: 'Visit Field Ledger',
+    screenshots: [
+      {
+        src: '/products/fieldledger/01-home.png',
+        alt: 'Field Ledger homepage with the 2026 take-home preview',
+        caption: 'Homepage',
+      },
+      {
+        src: '/products/fieldledger/02-calculator.png',
+        alt: 'Field Ledger freelance self-employment tax result for $80,000 profit',
+        caption: 'Self-employment tax',
+      },
+      {
+        src: '/products/fieldledger/03-offer.png',
+        alt: 'Field Ledger 1099 vs W-2 comparison showing a $2,425 contract advantage',
+        caption: '1099 vs W-2',
+      },
+    ],
+  },
+  {
+    id: 'quick-commerce',
+    index: '02',
+    name: 'Quick Commerce',
+    href: 'https://play.google.com/store/apps/details?id=com.quickcommerce.customer',
+    label: 'Android app',
+    surface: 'Customer · picker · rider apps · HQ web',
+    summary:
+      'Grocery delivery from a nearby store. Customers, pickers, and riders each have an app. Super admin, admin, store manager, and support staff work in the HQ web app.',
+    details: [
+      {
+        label: 'Customer',
+        value: 'Order daily staples from a nearby store, pay by UPI, card, cash, or wallet, and follow packing and delivery.',
+      },
+      {
+        label: 'Floor',
+        value: 'The picker app packs from live stock. The rider app takes the dispatch and delivers the order.',
+      },
+      {
+        label: 'Web',
+        value: 'HQ console for super admin, admin, store manager, and support staff.',
+      },
+    ],
+    cta: 'Visit Quick Commerce',
+    icon: '/products/quickcommerce/icon.png',
+    screenshotNote: 'HQ console',
+    screenshots: [
+      {
+        src: '/products/quickcommerce/admin/01-command.png',
+        alt: 'Quick Commerce HQ command center with GMV, orders, and fleet counts',
+        caption: 'Command center',
+      },
+      {
+        src: '/products/quickcommerce/admin/02-orders.png',
+        alt: 'Quick Commerce HQ order console with store filters and order status',
+        caption: 'Order console',
+      },
+      {
+        src: '/products/quickcommerce/admin/03-inventory.png',
+        alt: 'Quick Commerce HQ stock board for a dark store',
+        caption: 'Stock board',
+      },
+    ],
+  },
+] as const;
+
 export const intents = [
   { id: 'product', label: 'Build or rebuild a product' },
   { id: 'ai', label: 'Put intelligence into a system' },

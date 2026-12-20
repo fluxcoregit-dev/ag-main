@@ -22,6 +22,7 @@
 }
 
 @import "../styles/theme.css";
+@import "../styles/products.css";
 
 :root {
   --background: #f4f7fb;

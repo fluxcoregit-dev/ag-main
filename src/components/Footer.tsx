@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { Separator } from '@/components/ui/separator';
-import { contactEmail } from '@/lib/site';
+import { contactEmail, products } from '@/lib/site';
 
 const links = [
+  { href: '/products', label: 'Products' },
   { href: '/ecosystem', label: 'Practices' },
   { href: '/writing', label: 'Writing' },
   { href: '/about', label: 'About' },
@@ -29,6 +30,17 @@ export function Footer() {
               <Link key={link.href} href={link.href} className="hover:text-foreground">
                 {link.label}
               </Link>
+            ))}
+            {products.map((product) => (
+              <a
+                key={product.href}
+                href={product.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-foreground"
+              >
+                {product.name}
+              </a>
             ))}
           </nav>
           <a href={`mailto:${contactEmail}`} className="hover:text-foreground">

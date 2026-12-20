@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 const links = [
+  { href: '/products', label: 'Products' },
   { href: '/ecosystem', label: 'Practices' },
   { href: '/writing', label: 'Writing' },
   { href: '/about', label: 'About' },
