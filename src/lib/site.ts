@@ -1,5 +1,9 @@
 export const contactEmail = 'contact@axiomgroup.services';
 
+export const siteName = 'Axiom Group';
+
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://axiomgroup.services').replace(/\/$/, '');
+
 export const products = [
   {
     id: 'field-ledger',

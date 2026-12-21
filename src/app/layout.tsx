@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   title: "Axiom Group",
   description:
     "Axiom Group designs and builds the product architecture, intelligent systems, and brand standards a technology portfolio runs on.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://axiomgroup.com'),
+  applicationName: "Axiom Group",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://axiomgroup.services'),
   alternates: {
     canonical: '/',
   },
@@ -26,6 +27,8 @@ export const metadata: Metadata = {
       "Axiom Group designs and builds the product architecture, intelligent systems, and brand standards a technology portfolio runs on.",
     type: "website",
     locale: "en_US",
+    url: "/",
+    siteName: "Axiom Group",
   },
   twitter: {
     card: "summary",

@@ -1,63 +1,32 @@
 import { MetadataRoute } from 'next';
+import { essays, siteUrl } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://axiomgroup.com';
+  const pages = [
+    { path: '', changeFrequency: 'monthly' as const, priority: 1 },
+    { path: '/products', changeFrequency: 'monthly' as const, priority: 0.8 },
+    { path: '/about', changeFrequency: 'monthly' as const, priority: 0.8 },
+    { path: '/ecosystem', changeFrequency: 'monthly' as const, priority: 0.8 },
+    { path: '/writing', changeFrequency: 'monthly' as const, priority: 0.7 },
+    { path: '/contact', changeFrequency: 'monthly' as const, priority: 0.7 },
+    { path: '/legal', changeFrequency: 'yearly' as const, priority: 0.6 },
+    { path: '/privacy', changeFrequency: 'yearly' as const, priority: 0.6 },
+    { path: '/terms', changeFrequency: 'yearly' as const, priority: 0.6 },
+    { path: '/disclosures', changeFrequency: 'yearly' as const, priority: 0.6 },
+  ];
 
   return [
-    {
-      url: baseUrl,
+    ...pages.map((page) => ({
+      url: `${siteUrl}${page.path}`,
       lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/products`,
+      changeFrequency: page.changeFrequency,
+      priority: page.priority,
+    })),
+    ...essays.map((essay) => ({
+      url: `${siteUrl}${essay.href}`,
       lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/ecosystem`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/legal`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
+      changeFrequency: 'monthly' as const,
       priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/disclosures`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.6,
-    },
+    })),
   ];
 }
-
